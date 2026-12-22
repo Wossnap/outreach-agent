@@ -1,0 +1,67 @@
+name: Stats
+description: |-
+
+  Counts across the system in one request.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/stats
+    metadata:
+      custom: []
+      groupName: Stats
+      groupDescription: |-
+
+        Counts across the system in one request.
+      subgroup: ''
+      subgroupDescription: ''
+      title: Overview
+      description: |-
+        Counts across the system in one request, instead of paging through
+        every list to work them out.
+
+        A rate comes back as null rather than 0 when nothing has been sent,
+        because 0 would read as "nobody replied" instead of "no data yet".
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      since:
+        custom: []
+        name: since
+        description: 'ISO date. Narrows the sent, reply and bounce counts to that window. Totals and the queue are current state and are not narrowed. e.g. 2026-08-01.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

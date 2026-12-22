@@ -1,0 +1,121 @@
+{
+  "global": "OutreachAgentDS",
+  "pkg": "outreach-agent-design-system",
+  "pkgDir": "/Users/seanfacer/development/outreach-agent/design-system",
+  "extraEntries": [],
+  "exported": [
+    "Banner",
+    "Button",
+    "Card",
+    "InputError",
+    "InputLabel",
+    "NavLink",
+    "Pill",
+    "SegmentedToggle",
+    "Select",
+    "StatTile",
+    "TextInput",
+    "Wordmark"
+  ],
+  "storybookStatic": null,
+  "keyRecipe": 7,
+  "cfgSliceGlobal": "a139d95ad8ab0a8ba08b44a258c54602e36090304087f48fe923c61aa5a8ae08",
+  "components": [
+    {
+      "name": "Banner",
+      "group": "layout",
+      "srcSha": null,
+      "sourceKey": "97de584bd17959c1",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Button",
+      "group": "actions",
+      "srcSha": null,
+      "sourceKey": "8fb796a231b2805a",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Card",
+      "group": "layout",
+      "srcSha": null,
+      "sourceKey": "a66ed2888f43493c",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "InputError",
+      "group": "forms",
+      "srcSha": null,
+      "sourceKey": "91a26cea69ade61b",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "InputLabel",
+      "group": "forms",
+      "srcSha": null,
+      "sourceKey": "0c5356a062906109",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "NavLink",
+      "group": "navigation",
+      "srcSha": null,
+      "sourceKey": "377cbe3a2e89fad1",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Pill",
+      "group": "status",
+      "srcSha": null,
+      "sourceKey": "4701be6fd86d3938",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "SegmentedToggle",
+      "group": "navigation",
+      "srcSha": null,
+      "sourceKey": "30f59cd983fdddf4",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Select",
+      "group": "forms",
+      "srcSha": null,
+      "sourceKey": "b90fef17db334691",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "StatTile",
+      "group": "layout",
+      "srcSha": null,
+      "sourceKey": "3c502644ed87b6ac",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TextInput",
+      "group": "forms",
+      "srcSha": null,
+      "sourceKey": "c42a57d2c1fb78ea",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Wordmark",
+      "group": "brand",
+      "srcSha": null,
+      "sourceKey": "4b630e74b2367af2",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    }
+  ]
+}

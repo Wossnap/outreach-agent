@@ -1,0 +1,46 @@
+name: Health
+description: |-
+
+  Is the API up.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/health
+    metadata:
+      custom: []
+      groupName: Health
+      groupDescription: |-
+
+        Is the API up.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Health check'
+      description: |-
+        Confirms the API is up. The only endpoint that needs no API key, so it
+        is safe to poll from a monitor.
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success": true, "message": "ok", "data": {"time": "2026-09-01T09:00:00+00:00"}}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

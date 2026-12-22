@@ -1,0 +1,624 @@
+name: Contacts
+description: |-
+
+  People we email, and everything that has passed between us and them.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/contacts
+    metadata:
+      custom: []
+      groupName: Contacts
+      groupDescription: |-
+
+        People we email, and everything that has passed between us and them.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List contacts'
+      description: 'Newest first.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      email:
+        custom: []
+        name: email
+        description: 'Exact address. e.g. jane.doe@acme.example.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      company:
+        custom: []
+        name: company
+        description: 'Partial match on company. e.g. Acme.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      q:
+        custom: []
+        name: q
+        description: 'Partial match on email, either name, or company. e.g. acme.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      tag:
+        custom: []
+        name: tag
+        description: 'Only contacts enrolled in this automation. e.g. seo-backlinks.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'Only contacts with an enrollment in this state. `waiting_email` means enrolled with no confirmed address yet. e.g. active.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email_status:
+        custom: []
+        name: email_status
+        description: 'How far the waterfall has got: pending, finding, verifying, valid, risky, invalid, not_found. Only `valid` is sendable on its own. e.g. valid.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      suppressed:
+        custom: []
+        name: suppressed
+        description: 'true for opted-out contacts only, false to exclude them. e.g. true.'
+        required: false
+        example: null
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      since:
+        custom: []
+        name: since
+        description: 'ISO date. Only rows created on or after it. e.g. 2026-08-01.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Rows per page. Clamped to 200. e.g. 50.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Which page to return. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/contacts/{contact}'
+    metadata:
+      custom: []
+      groupName: Contacts
+      groupDescription: |-
+
+        People we email, and everything that has passed between us and them.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get one contact'
+      description: |-
+        The contact with its enrollments, every email sent to them and every
+        reply received, in one request.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      contact:
+        custom: []
+        name: contact
+        description: 'An id or an email address.'
+        required: true
+        example: jane.doe@acme.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      contact: jane.doe@acme.example
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/contacts
+    metadata:
+      custom: []
+      groupName: Contacts
+      groupDescription: |-
+
+        People we email, and everything that has passed between us and them.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Push a contact'
+      description: |-
+        Upserts the contact and enrolls them in the automation matching each tag.
+
+        A contact does not have to arrive with an email address. Send whichever
+        you have: an email, a LinkedIn profile_url, or a name together with a
+        domain, and the address is found and checked for you. Until something has
+        confirmed an address, enrollments are created but held at
+        `waiting_email`, and they start on their own the moment it is confirmed.
+
+        Submitting the same person again updates them rather than creating a
+        second record, so a caller that has lost track of what it already sent
+        can safely send it again. A suppressed address is stored and nothing is
+        enrolled.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      contacts:
+        custom: []
+        name: contacts
+        description: 'Send this INSTEAD of every field above to push up to 500 people at once. Each entry takes exactly the same fields as a single push. A batch is all or nothing, so a caller never has to work out which half of it landed. Left out of the example below so the request is sendable as it stands.'
+        required: false
+        example: null
+        type: 'object[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: "The contact's address."
+        required: false
+        example: jane.doe@acme.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      profile_url:
+        custom: []
+        name: profile_url
+        description: 'A LinkedIn profile.'
+        required: false
+        example: 'https://linkedin.com/in/jane-doe'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'The full name. Send this or the two parts; whichever you send wins, and the rest is filled in.'
+        required: false
+        example: 'Jane Doe'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      first_name:
+        custom: []
+        name: first_name
+        description: ''
+        required: false
+        example: Jane
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      last_name:
+        custom: []
+        name: last_name
+        description: ''
+        required: false
+        example: Doe
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      company:
+        custom: []
+        name: company
+        description: ''
+        required: false
+        example: 'Acme Ltd'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      domain:
+        custom: []
+        name: domain
+        description: "The company's domain, which is what an address is searched by. A full URL is fine; it is reduced to the host."
+        required: false
+        example: acme.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      job_title:
+        custom: []
+        name: job_title
+        description: ''
+        required: false
+        example: 'Head of Operations'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: "The lead's market category."
+        required: false
+        example: 'Home services'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      niche:
+        custom: []
+        name: niche
+        description: 'The niche within that category.'
+        required: false
+        example: Landscaping
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      company_url:
+        custom: []
+        name: company_url
+        description: "The company's LinkedIn page."
+        required: false
+        example: 'https://linkedin.com/company/acme'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      source:
+        custom: []
+        name: source
+        description: 'Where the lead came from.'
+        required: false
+        example: tube-trend-tool
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      extra:
+        custom: []
+        name: extra
+        description: 'Anything else worth passing to the drafter. Filed under your source, so two callers can both send a "score" and mean different things.'
+        required: false
+        example:
+          industry: SaaS
+        type: object
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      tags:
+        custom: []
+        name: tags
+        description: 'Automation tags to enroll into.'
+        required: false
+        example:
+          - seo-backlinks
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      'contacts[].email':
+        custom: []
+        name: 'contacts[].email'
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: bauch.marcelo@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].profile_url':
+        custom: []
+        name: 'contacts[].profile_url'
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://mclaughlin.info/dolores-enim-non-facere-tempora'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].name':
+        custom: []
+        name: 'contacts[].name'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: t
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].first_name':
+        custom: []
+        name: 'contacts[].first_name'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: u
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].last_name':
+        custom: []
+        name: 'contacts[].last_name'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: j
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].company':
+        custom: []
+        name: 'contacts[].company'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: w
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].domain':
+        custom: []
+        name: 'contacts[].domain'
+        description: 'Must not be greater than 2048 characters.'
+        required: false
+        example: v
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].job_title':
+        custom: []
+        name: 'contacts[].job_title'
+        description: 'Must not be greater than 1000 characters.'
+        required: false
+        example: l
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].category':
+        custom: []
+        name: 'contacts[].category'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: x
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].niche':
+        custom: []
+        name: 'contacts[].niche'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: j
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].company_url':
+        custom: []
+        name: 'contacts[].company_url'
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.kshlerin.com/'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].source':
+        custom: []
+        name: 'contacts[].source'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: p
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].extra':
+        custom: []
+        name: 'contacts[].extra'
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      'contacts[].tags':
+        custom: []
+        name: 'contacts[].tags'
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example:
+          - p
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: jane.doe@acme.example
+      profile_url: 'https://linkedin.com/in/jane-doe'
+      name: 'Jane Doe'
+      first_name: Jane
+      last_name: Doe
+      company: 'Acme Ltd'
+      domain: acme.example
+      job_title: 'Head of Operations'
+      category: 'Home services'
+      niche: Landscaping
+      company_url: 'https://linkedin.com/company/acme'
+      source: tube-trend-tool
+      extra:
+        industry: SaaS
+      tags:
+        - seo-backlinks
+      contacts:
+        -
+          email: bauch.marcelo@example.com
+          profile_url: 'http://mclaughlin.info/dolores-enim-non-facere-tempora'
+          name: t
+          first_name: u
+          last_name: j
+          company: w
+          domain: v
+          job_title: l
+          category: x
+          niche: j
+          company_url: 'http://www.kshlerin.com/'
+          source: p
+          tags:
+            - p
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

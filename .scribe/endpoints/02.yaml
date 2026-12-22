@@ -1,0 +1,197 @@
+name: Replies
+description: |-
+
+  What came back: genuine replies, bounces, auto-responders and opt-outs.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/replies
+    metadata:
+      custom: []
+      groupName: Replies
+      groupDescription: |-
+
+        What came back: genuine replies, bounces, auto-responders and opt-outs.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List replies'
+      description: 'Newest first.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      classification:
+        custom: []
+        name: classification
+        description: 'One of reply, bounce, auto_reply, unsubscribe. e.g. reply.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      mailbox_id:
+        custom: []
+        name: mailbox_id
+        description: 'Only replies to this mailbox. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      contact_id:
+        custom: []
+        name: contact_id
+        description: 'Only replies from this contact. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      enrollment_id:
+        custom: []
+        name: enrollment_id
+        description: 'Only replies on this enrollment. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      unread:
+        custom: []
+        name: unread
+        description: 'Only replies nobody has opened yet. e.g. true.'
+        required: false
+        example: null
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      since:
+        custom: []
+        name: since
+        description: 'ISO date. Only replies received on or after it. e.g. 2026-08-01.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Rows per page. Clamped to 200. e.g. 50.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Which page to return. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/replies/{reply}'
+    metadata:
+      custom: []
+      groupName: Replies
+      groupDescription: |-
+
+        What came back: genuine replies, bounces, auto-responders and opt-outs.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get one reply'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      reply:
+        custom: []
+        name: reply
+        description: ''
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      reply: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

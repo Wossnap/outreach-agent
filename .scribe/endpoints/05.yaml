@@ -1,0 +1,280 @@
+name: Enrollments
+description: |-
+
+  A contact moving through an automation.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/enrollments
+    metadata:
+      custom: []
+      groupName: Enrollments
+      groupDescription: |-
+
+        A contact moving through an automation.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List enrollments'
+      description: 'Newest first.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      status:
+        custom: []
+        name: status
+        description: 'One of active, waiting_email, completed, stopped_reply, stopped_unsubscribe, stopped_bounce, stopped_suppressed, stopped_rejected, cancelled, failed. `waiting_email` means enrolled, with no confirmed address to send to yet. e.g. active.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      contact_id:
+        custom: []
+        name: contact_id
+        description: 'e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      automation_id:
+        custom: []
+        name: automation_id
+        description: 'e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      tag:
+        custom: []
+        name: tag
+        description: 'Automation tag. e.g. seo-backlinks.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      mailbox_id:
+        custom: []
+        name: mailbox_id
+        description: 'e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Rows per page. Clamped to 200. e.g. 50.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Which page to return. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/enrollments
+    metadata:
+      custom: []
+      groupName: Enrollments
+      groupDescription: |-
+
+        A contact moving through an automation.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Enroll a contact'
+      description: |-
+        Puts a contact already on file into an automation and starts drafting
+        step 1. POST /api/contacts is the route for new leads; this one is for
+        someone who should also go through another sequence.
+
+        Identify the contact by contact_id or email, and the automation by
+        automation_id or tag.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      contact_id:
+        custom: []
+        name: contact_id
+        description: 'Alternative to email. Left out of the example below so the request is sendable as it stands.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: "The contact's address. Send this or contact_id."
+        required: false
+        example: jane.doe@acme.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      tag:
+        custom: []
+        name: tag
+        description: "The automation's tag. Send this or automation_id."
+        required: false
+        example: seo-backlinks
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      automation_id:
+        custom: []
+        name: automation_id
+        description: 'Alternative to tag. Left out of the example below so the request is sendable as it stands.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: jane.doe@acme.example
+      tag: seo-backlinks
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/enrollments/{enrollment}'
+    metadata:
+      custom: []
+      groupName: Enrollments
+      groupDescription: |-
+
+        A contact moving through an automation.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Stop an enrollment'
+      description: |-
+        Anything already drafted or scheduled for it is cancelled, so nothing
+        further is sent.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      enrollment:
+        custom: []
+        name: enrollment
+        description: ''
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      enrollment: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      reason:
+        custom: []
+        name: reason
+        description: 'Recorded against the stopped enrollment.'
+        required: false
+        example: 'Replied on another channel'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      reason: 'Replied on another channel'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

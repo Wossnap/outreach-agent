@@ -1,0 +1,229 @@
+name: Suppressions
+description: |-
+
+  The do-not-email list. Read it before pushing contacts.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/suppressions
+    metadata:
+      custom: []
+      groupName: Suppressions
+      groupDescription: |-
+
+        The do-not-email list. Read it before pushing contacts.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List suppressions'
+      description: |-
+        Everyone who must not be emailed.
+
+        Worth reading before pushing contacts. A suppressed person is stored but
+        enrolled in nothing, and the push says how many of a batch that was, so a
+        caller can tell the difference between "accepted" and "will be emailed".
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      reason:
+        custom: []
+        name: reason
+        description: 'One of unsubscribed, bounced, manual, complaint. e.g. unsubscribed.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Check one exact address. e.g. no.thanks@globex.example.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      since:
+        custom: []
+        name: since
+        description: 'ISO date. Only addresses suppressed on or after it. e.g. 2026-08-01.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Rows per page. Clamped to 200. e.g. 50.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Which page to return. e.g. 1.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Invalid API key."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/suppressions
+    metadata:
+      custom: []
+      groupName: Suppressions
+      groupDescription: |-
+
+        The do-not-email list. Read it before pushing contacts.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Suppress an address'
+      description: |-
+        Adds the address to the do-not-email list and stops any sequence it is
+        currently in. Suppressing without stopping would leave already-drafted
+        emails queued behind it, so the address would still be written to.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: ''
+        required: true
+        example: no.thanks@globex.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      reason:
+        custom: []
+        name: reason
+        description: 'One of unsubscribed, bounced, manual, complaint. Defaults to manual.'
+        required: false
+        example: unsubscribed
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      email: no.thanks@globex.example
+      reason: unsubscribed
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/suppressions/{email}'
+    metadata:
+      custom: []
+      groupName: Suppressions
+      groupDescription: |-
+
+        The do-not-email list. Read it before pushing contacts.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Un-suppress an address'
+      description: |-
+        Allows emailing someone who was on the opt-out list.
+
+        Returns 403 unless an administrator has set
+        OUTREACH_API_ALLOW_SUPPRESSION_REMOVAL=true, whatever abilities the key
+        carries.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer YOUR_API_KEY'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      email:
+        custom: []
+        name: email
+        description: 'The address to remove.'
+        required: true
+        example: no.thanks@globex.example
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      email: no.thanks@globex.example
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

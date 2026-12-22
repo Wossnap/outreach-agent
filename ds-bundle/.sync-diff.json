@@ -1,0 +1,45 @@
+{
+  "styleChanged": false,
+  "anchorUsed": false,
+  "anchorReason": "not_provided",
+  "keyedBy": "renderHashes",
+  "unchanged": [],
+  "changed": [],
+  "added": [
+    "Banner",
+    "Button",
+    "Card",
+    "InputError",
+    "InputLabel",
+    "NavLink",
+    "Pill",
+    "SegmentedToggle",
+    "Select",
+    "StatTile",
+    "TextInput",
+    "Wordmark"
+  ],
+  "removed": [],
+  "renderChurned": [],
+  "upload": {
+    "any": true,
+    "components": [
+      "Banner",
+      "Button",
+      "Card",
+      "InputError",
+      "InputLabel",
+      "NavLink",
+      "Pill",
+      "SegmentedToggle",
+      "Select",
+      "StatTile",
+      "TextInput",
+      "Wordmark"
+    ],
+    "deletePaths": [],
+    "bundle": true,
+    "styling": true,
+    "aux": true
+  }
+}
